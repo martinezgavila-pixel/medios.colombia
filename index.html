@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Quién está detrás de lo que lees? Los medios de Colombia</title>
+<style>body{margin:0;padding:16px;background:#fff}</style>
+</head>
+<body>
+<h1 style="font:700 clamp(1.5rem,4vw,2.2rem)/1.2 system-ui,-apple-system,Segoe UI,sans-serif;max-width:1180px;margin:0 auto 8px;color:#161616">¿Quién está detrás de lo que lees? Los medios de Colombia</h1>
+<div id="mmc-root">
+<style>
+#mmc-root{--ink:#161616;--muted:#5a5555;--line:#d8cfcf;--card:#fff;--bg:#fff;--accent:#7b0f1c;--tv:#7b0f1c;--radio:#b0561a;--prensa:#4a4a4a;--digital:#1f6b5c;--publico:#6a3b7d;box-sizing:border-box;max-width:1180px;margin:0 auto;color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+#mmc-root *{box-sizing:border-box}
+#mmc-root .mmc-sub{color:var(--muted);margin:0 0 14px}
+#mmc-root .mmc-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+#mmc-root button.mmc-leg,#mmc-root button.mmc-act{display:inline-flex;gap:7px;align-items:center;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:3px;padding:6px 14px;cursor:pointer;font:inherit;font-size:.95rem;line-height:1.4;box-shadow:none;text-transform:none}
+#mmc-root .mmc-leg i{width:12px;height:12px;border-radius:3px;background:var(--c);display:inline-block}
+#mmc-root .mmc-leg[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff;font-weight:600}
+#mmc-root .mmc-leg[aria-pressed="true"] i{box-shadow:0 0 0 2px #fff}
+#mmc-root button.mmc-act{border-radius:3px;border-color:var(--ink);background:var(--ink);color:#fff;font-weight:600}
+#mmc-root button.mmc-act:hover,#mmc-root .mmc-leg:hover{border-color:var(--accent)}
+#mmc-root button.mmc-act:hover{background:var(--accent)}
+#mmc-root :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#mmc-root .mmc-wrap{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow-x:auto;padding:6px}
+#mmc-root svg{display:block;margin:0 auto;height:auto;max-width:none}
+#mmc-root .edge{fill:none;stroke:var(--line);stroke-width:2}
+#mmc-root .c{fill:var(--accent)}
+#mmc-root .ct{fill:#fff;font:700 20px system-ui,-apple-system,Segoe UI,sans-serif;text-anchor:middle}
+#mmc-root .g{cursor:pointer}
+#mmc-root .g rect{fill:var(--ink);stroke:var(--ink);stroke-width:2.5;rx:3px}
+#mmc-root .g.on rect{fill:var(--accent);stroke:var(--accent)}
+#mmc-root .g text{fill:#fff;font:700 17px system-ui,sans-serif}
+#mmc-root .g.on text{fill:#fff}
+#mmc-root .l rect{fill:var(--card);stroke:var(--line);stroke-width:1.5;rx:3px}
+#mmc-root .l text{fill:var(--ink);font:500 14.5px system-ui,sans-serif}
+#mmc-root .l .t{font:700 11px system-ui,sans-serif}
+#mmc-root .mmc-hint{color:var(--muted);font-size:.9rem;margin:8px 2px 0}
+#mmc-root .mmc-info{margin-top:12px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:4px;padding:14px 18px}
+#mmc-root .mmc-info h3{font:700 1.35rem/1.25 system-ui,-apple-system,Segoe UI,sans-serif;margin:0 0 4px;color:var(--ink)}
+#mmc-root .mmc-info p{margin:4px 0}
+#mmc-root .mmc-info dl{margin:10px 0;display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}
+#mmc-root .mmc-info dt{font-weight:700}
+#mmc-root .mmc-info dd{margin:0}
+#mmc-root .mmc-ch{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#mmc-root .mmc-ch span{border:1.5px solid var(--c);border-radius:3px;padding:2px 12px;font-size:.92rem}
+#mmc-root .mmc-ch b{color:var(--c);font-size:.72rem;margin-right:6px}
+#mmc-root .mmc-note{color:var(--muted);font-size:.88rem;margin-top:10px}
+</style>
+<p class="mmc-sub">Los grandes conglomerados de medios y lo que hay detrás de cada uno. Toca un conglomerado para ver sus medios y su ficha de información.</p>
+<div class="mmc-row" id="mmc-types" role="group" aria-label="Tipo de medio"></div>
+<div class="mmc-row"><button type="button" class="mmc-act" id="mmc-ex">Desplegar todo</button><button type="button" class="mmc-act" id="mmc-co">Recoger todo</button></div>
+<div class="mmc-wrap"><svg id="mmc-svg" role="img" aria-label="Mapa mental de conglomerados de medios de Colombia"></svg></div>
+<p class="mmc-hint">En pantallas pequeñas, desliza el mapa hacia los lados.</p>
+<div class="mmc-info" id="mmc-info" aria-live="polite"></div>
+<p class="mmc-note">Síntesis orientativa: la propiedad de los medios cambia con frecuencia. Los datos marcados “verificar” conviene confirmarlos en fuentes recientes. Las emisoras comunitarias, que son miles, no están una por una.</p>
+<script>
+(function(){
+var root=document.getElementById("mmc-root");
+var T={tv:["Televisión","TV","var(--tv)"],radio:["Radio","RADIO","var(--radio)"],prensa:["Prensa","PRENSA","var(--prensa)"],digital:["Digital","DIGITAL","var(--digital)"],publico:["Público","PÚBLICO","var(--publico)"]};
+var G={
+sd:["Grupo Santo Domingo",1,"Gran grupo económico con televisión, radio y prensa.",0,"Bogotá","Su holding, Valorem, tiene inversiones en varios sectores además de los medios."],
+al:["Organización Ardila Lülle",1,"Conglomerado con televisión y radio nacionales.",0,"Bogotá (medios)","Fundada por Carlos Ardila Lülle (fallecido en 2021); también tiene negocios de bebidas, como Postobón."],
+pr:["Grupo PRISA",1,"Grupo español dueño de cadenas de radio en Colombia.",1,"Madrid (España)","Es un grupo de medios internacional; en Colombia se asocia sobre todo con la radio."],
+av:["Casa Editorial El Tiempo",1,"Editora del diario de mayor circulación del país.",1,"Bogotá","Se vincula al grupo financiero de Luis Carlos Sarmiento Angulo."],
+gi:["Grupo Gilinski",1,"Compró acciones de Semana en 2020 y edita otras revistas.",0,"Bogotá (medios)","Grupo empresarial de Jaime Gilinski, con inversiones fuera de los medios."],
+ch:["Organización Char",1,"Grupo de la costa Caribe con prensa y radio.",1,"Barranquilla","Familia empresarial con presencia en comercio minorista (Olímpica) además de los medios."],
+ind:["Independientes y digitales",1,"Medios sin gran grupo detrás o con otros modelos de propiedad.",1,"Mayoría en Bogotá","Incluye periodismo de investigación, verificación de datos y portales de alto tráfico."],
+st:["Estado colombiano",-1,"Medios públicos nacionales (Inravisión, antes RTVC) y canales regionales.",0,"Bogotá y regiones","Los canales regionales dependen de entidades públicas de cada zona."],
+rg:["Prensa regional",-1,"Diarios de familias o empresas locales; la propiedad varía.",1,"Varias ciudades","Cada diario tiene su propio dueño; conviene revisarlos uno por uno."]
+};
+var D=[
+["Caracol Televisión","tv","sd"],["Blu Radio","radio","sd"],["El Espectador","prensa","sd"],
+["Canal RCN","tv","al"],["RCN Radio","radio","al"],["La FM","radio","al"],["Antena 2","radio","al"],
+["Caracol Radio","radio","pr"],["W Radio","radio","pr"],["Los 40","radio","pr"],
+["El Tiempo","prensa","av"],["Citytv","tv","av"],["Portafolio","prensa","av"],
+["Semana","prensa","gi"],["Dinero","prensa","gi"],["Semana TV","digital","gi"],
+["El Heraldo","prensa","ch"],["Olímpica Stereo","radio","ch"],
+["La República","prensa","ind"],["La Silla Vacía","digital","ind"],["Cuestión Pública","digital","ind"],["Consejo de Redacción","digital","ind"],["Las2orillas","digital","ind"],["Pulzo","digital","ind"],["Infobae Colombia","digital","ind"],["Verdad Abierta","digital","ind"],["Colombiacheck","digital","ind"],["Rutas del Conflicto","digital","ind"],
+["Señal Colombia","publico","st"],["Canal Institucional","publico","st"],["Radio Nacional de Colombia","publico","st"],["Radiónica","publico","st"],["Canal Capital","publico","st"],["Teleantioquia","publico","st"],["Telecaribe","publico","st"],["Telepacífico","publico","st"],["Telecafé","publico","st"],["Canal TRO","publico","st"],
+["El Colombiano","prensa","rg"],["El País (Cali)","prensa","rg"],["El Universal","prensa","rg"],["Vanguardia","prensa","rg"],["La Opinión","prensa","rg"],["El Nuevo Día","prensa","rg"],["La Patria","prensa","rg"],["Diario del Sur","prensa","rg"],["Llano 7 Días","prensa","rg"]
+];
+var $=function(i){return document.getElementById(i)};
+function esc(s){return s.replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+var open={},typ="all",sel=null;
+Object.keys(G).forEach(function(k){open[k]=false});
+var tp=$("mmc-types");
+[["all","Todos los tipos","var(--ink)"]].concat(Object.keys(T).map(function(k){return [k,T[k][0],T[k][2]]})).forEach(function(a){
+var b=document.createElement("button");b.type="button";b.className="mmc-leg";b.dataset.k=a[0];b.style.setProperty("--c",a[2]);
+b.innerHTML="<i></i>"+a[1];b.onclick=function(){typ=a[0];draw()};tp.appendChild(b);
+});
+$("mmc-ex").onclick=function(){Object.keys(open).forEach(function(k){open[k]=true});draw()};
+$("mmc-co").onclick=function(){Object.keys(open).forEach(function(k){open[k]=false});sel=null;draw()};
+function curve(x1,y1,x2,y2){var m=(x1+x2)/2;return '<path class="edge" d="M'+x1+","+y1+" C"+m+","+y1+" "+m+","+y2+" "+x2+","+y2+'"/>'}
+function draw(){
+Array.prototype.forEach.call(tp.children,function(b){b.setAttribute("aria-pressed",b.dataset.k===typ)});
+var RH=27,GAP=16,GW=320,any=Object.keys(open).some(function(k){return open[k]});
+var GI=any?150:130,LX=GI+GW+36;
+var vis={};Object.keys(G).forEach(function(k){vis[k]=D.filter(function(d){return d[2]===k&&(typ==="all"||d[1]===typ)})});
+if(sel&&!vis[sel].length)sel=null;
+var out="",xmin=-110,xmax=110,ymin=-40,ymax=40;
+[1,-1].forEach(function(side){
+var ks=Object.keys(G).filter(function(k){return G[k][1]===side&&vis[k].length});
+var hs=ks.map(function(k){return Math.max(open[k]?vis[k].length*RH:0,48)});
+var tot=hs.reduce(function(a,b){return a+b},0)+GAP*Math.max(ks.length-1,0);
+var y=-tot/2;
+ks.forEach(function(k,i){
+var h=hs[i],gy=y+h/2,gx=side*(GI+GW/2);
+out+=curve(side*85,0,side*GI,gy);
+if(open[k]){
+vis[k].forEach(function(d,j){
+var ly=y+(h-vis[k].length*RH)/2+j*RH+RH/2;
+var w=Math.round(d[0].length*7.9+T[d[1]][1].length*7+34);
+var x=side>0?LX:-LX-w;
+out+=curve(side*(GI+GW),gy,side>0?LX:-LX,ly);
+out+='<g class="l"><rect x="'+x+'" y="'+(ly-12)+'" width="'+w+'" height="24" rx="12"/><text class="t" x="'+(x+12)+'" y="'+(ly+4)+'" style="fill:'+T[d[1]][2]+'">'+T[d[1]][1]+'</text><text x="'+(x+12+T[d[1]][1].length*7+8)+'" y="'+(ly+5)+'">'+esc(d[0])+"</text></g>";
+xmin=Math.min(xmin,x);xmax=Math.max(xmax,x+w);
+});
+}
+var nm=G[k][0]+" · "+vis[k].length+(open[k]?"  −":"  +");
+out+='<g class="g'+(sel===k?" on":"")+'" tabindex="0" role="button" aria-expanded="'+open[k]+'" aria-label="'+esc(G[k][0])+", "+vis[k].length+' medios" data-k="'+k+'"><rect x="'+(gx-GW/2)+'" y="'+(gy-20)+'" width="'+GW+'" height="40" rx="20"/><text x="'+gx+'" y="'+(gy+6)+'" text-anchor="middle">'+esc(nm)+"</text></g>";
+xmin=Math.min(xmin,gx-GW/2);xmax=Math.max(xmax,gx+GW/2);
+y+=h+GAP;
+});
+ymin=Math.min(ymin,-tot/2);ymax=Math.max(ymax,tot/2);
+});
+out='<ellipse class="c" cx="0" cy="0" rx="92" ry="36"/><text class="ct" x="0" y="-2">Medios de</text><text class="ct" x="0" y="20">Colombia</text>'+out;
+var pad=16,w=xmax-xmin+pad*2,h=ymax-ymin+pad*2;
+var s=$("mmc-svg");s.setAttribute("viewBox",(xmin-pad)+" "+(ymin-pad)+" "+w+" "+h);
+s.style.width="max(100%,"+Math.round(w*0.8)+"px)";s.style.maxWidth=Math.round(w*1.1)+"px";
+s.innerHTML=out;
+Array.prototype.forEach.call(s.querySelectorAll(".g"),function(g){
+var f=function(){var k=g.dataset.k;if(sel===k){open[k]=false;sel=null}else{open[k]=true;sel=k}draw();var n=root.querySelector('.g[data-k="'+k+'"]');if(n)n.focus()};
+g.onclick=f;g.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}};
+});
+var i=$("mmc-info");
+if(sel){
+var g=G[sel];
+i.innerHTML="<h3>"+esc(g[0])+"</h3><p>"+esc(g[2])+"</p><dl><dt>Sede</dt><dd>"+esc(g[4])+"</dd><dt>Más datos</dt><dd>"+esc(g[5])+"</dd><dt>Medios</dt><dd>"+vis[sel].length+"</dd></dl><div class=\"mmc-ch\">"+vis[sel].map(function(d){return '<span style="--c:'+T[d[1]][2]+'"><b>'+T[d[1]][1]+"</b>"+esc(d[0])+"</span>"}).join("")+"</div>"+(g[3]?'<p class="mmc-note">Propiedad por verificar en fuentes recientes.</p>':"");
+}else i.innerHTML="<p>Toca un conglomerado, por ejemplo <b>Organización Char</b>, para ver su ficha con sede, datos y medios.</p>";
+}
+draw();
+})();
+</script>
+</div>
+
+</body>
+</html>
